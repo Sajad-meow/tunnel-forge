@@ -75,6 +75,8 @@ data class ProxyExposureInfo(
         internal const val LOOPBACK = "127.0.0.1"
         internal const val LOOPBACK_IPV6 = "::1"
 
+// Some devices have no ::1 on loopback.
+
         private fun canBindIpv6Loopback(): Boolean =
             runCatching {
                 ServerSocket().use { it.bind(InetSocketAddress(LOOPBACK_IPV6, 0)) }
